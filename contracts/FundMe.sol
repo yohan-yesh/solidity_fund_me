@@ -2,14 +2,23 @@
 
 // SPDX-License-Identifier: GPL-3.0
 
-pragma solidity ^0.8.30;
+pragma solidity ^0.8.31;
 import {converter} from "./FundMeConverter.sol";
 contract FundMe{
     using converter for uint256;
+    uint256 public minimumUsd = 5e18;
+    address[] fundAddress;
+    mapping(address => uint) public addressToAmountFunded;
+    address owner;
+    constructor(){
+        owner = msg.sender;
+    }
 
 
     function fund() public payable{
-        require(msg.value.getPrice() >= 1e18, "not enough funds");
+        require(msg.value.ethToUsd() >= minimumUsd, "not enough funds");
+        fundAddress.push(msg.sender);
+        addressToAmountFunded[msg.sender] += msg.value;
 
     }
 
@@ -18,12 +27,16 @@ contract FundMe{
         return cash;
     }
 
-    function withdraw() public{
+    function withdraw() onlyOwner public{
+        uint256 amount = address(this).balance;
+        (bool success,) = payable(msg.sender).call{value: amount}("");
+        require(success, "Transaction failed");
 
     } 
 
-    // function limit() public{
-
-    // }
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Not owner");
+        _;
+    }
 
 }

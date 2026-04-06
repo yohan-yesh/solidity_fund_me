@@ -7,6 +7,30 @@
 		"abi": [
 			{
 				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "addressToAmountFunded",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
 				"name": "balance",
 				"outputs": [
 					{
@@ -23,6 +47,26 @@
 				"name": "fund",
 				"outputs": [],
 				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "minimumUsd",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "withdraw",
+				"outputs": [],
+				"stateMutability": "nonpayable",
 				"type": "function"
 			}
 		],
@@ -62,19 +106,19 @@
 			]
 		},
 		"contracts/FundMe.sol": {
-			"keccak256": "0x306752ae83e7e7f1b9cbac91374ea37eaae1c5e420f5fff1b6982978024c91db",
+			"keccak256": "0x28e96734d5ef061c6d0fba54cb138b2d3f7c0258b245c56634ac7c900948ae7f",
 			"license": "GPL-3.0",
 			"urls": [
-				"bzz-raw://b7ad940ae304d8c214512fab960b1621c7a07fb04a178dfbf48e0b7ebcec47ac",
-				"dweb:/ipfs/QmXeQWJZZ7vyHAM49nUgXn7uCmKcHCxwuwxQek33Usn3qL"
+				"bzz-raw://e7f2fb49a67e9ee5a96d33f12ae76914221885de59aeef8427b5748637718e58",
+				"dweb:/ipfs/QmVsC8texFH9P2p2HVsWnyqJYqJQHxripmrhKpq3iVmXgt"
 			]
 		},
 		"contracts/FundMeConverter.sol": {
-			"keccak256": "0xcf6c5ec2aee5ea83915f10e96cbe6dd41373deb1a41817cae2daf2738cbabc61",
+			"keccak256": "0x5c5cb8bc3110bb920ea7860d628f39e504b75fd3c5537e5558819380341b44ea",
 			"license": "GPL-3.0",
 			"urls": [
-				"bzz-raw://2d3fcebb533daf3bb07e5464371ae9fca93b4ccd7bc31d4c7801d6ed8558dffb",
-				"dweb:/ipfs/QmRE5Dx4zBS23T8pahKbsG5LDiRTRozWkSv5bBcGUt4qzr"
+				"bzz-raw://f7691bf70b35c540e2c2b235f4063a7d2c9642269ff5f501d9911c651ab1ada3",
+				"dweb:/ipfs/QmaqUzAo62qXqd9VqTc81mcwj4AZ4Sfy83f2RAVfNNpXW6"
 			]
 		}
 	},
