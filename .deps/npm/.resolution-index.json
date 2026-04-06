@@ -1,0 +1,22 @@
+{
+  "contracts/FundMeConverter.sol": {
+    "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol": ".deps/npm/@chainlink/contracts@1.5.0/src/v0.8/shared/interfaces/AggregatorV3Interface.sol"
+  },
+  "contracts/FundMe.sol": {
+    "./FundMeConverter.sol": "contracts/FundMeConverter.sol",
+    "__sources__": {
+      "contracts/FundMe.sol": {
+        "content": "//store the fund to its own wallet to do\r\n\r\n// SPDX-License-Identifier: GPL-3.0\r\n\r\npragma solidity ^0.8.30;\r\nimport {converter} from \"./FundMeConverter.sol\";\r\ncontract FundMe{\r\n    using converter for uint256;\r\n\r\n\r\n    function fund() public payable{\r\n        require(msg.value.getPrice() >= 1e18, \"not enough funds\");\r\n\r\n    }\r\n\r\n    function balance() public view returns(uint){\r\n        uint cash = address(this).balance / 1 ether;\r\n        return cash;\r\n    }\r\n\r\n    function withdraw() public{\r\n\r\n    } \r\n\r\n    // function limit() public{\r\n\r\n    // }\r\n\r\n}",
+        "file": "contracts/FundMe.sol"
+      },
+      "contracts/FundMeConverter.sol": {
+        "content": "// SPDX-License-Identifier: GPL-3.0\r\n\r\npragma solidity ^0.8.31;\r\n\r\nimport {AggregatorV3Interface} from \"@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol\";\r\n\r\nlibrary converter{\r\n    function getPrice(uint256 amount) public view returns(uint256){\r\n        address ethAddress = 0x694AA1769357215DE4FAC081bf1f309aDC325306;\r\n        (, int256 answer, , ,) = AggregatorV3Interface(ethAddress).latestRoundData();\r\n        return uint256(answer);\r\n\r\n    }\r\n}",
+        "file": "contracts/FundMeConverter.sol"
+      },
+      "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\n// solhint-disable-next-line interface-starts-with-i\ninterface AggregatorV3Interface {\n  function decimals() external view returns (uint8);\n\n  function description() external view returns (string memory);\n\n  function version() external view returns (uint256);\n\n  function getRoundData(\n    uint80 _roundId\n  ) external view returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\n\n  function latestRoundData()\n    external\n    view\n    returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\n}\n",
+        "file": "@chainlink/contracts@1.5.0/src/v0.8/shared/interfaces/AggregatorV3Interface.sol"
+      }
+    }
+  }
+}

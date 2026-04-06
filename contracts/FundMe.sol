@@ -3,10 +3,13 @@
 // SPDX-License-Identifier: GPL-3.0
 
 pragma solidity ^0.8.30;
-
+import {converter} from "./FundMeConverter.sol";
 contract FundMe{
+    using converter for uint256;
+
+
     function fund() public payable{
-        require(msg.value >= 1e18, "not enough funds");
+        require(msg.value.getPrice() >= 1e18, "not enough funds");
 
     }
 
@@ -15,9 +18,9 @@ contract FundMe{
         return cash;
     }
 
-    // function withdraw() public{
+    function withdraw() public{
 
-    // } 
+    } 
 
     // function limit() public{
 
